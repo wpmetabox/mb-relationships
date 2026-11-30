@@ -10,3 +10,6 @@ jobs:
     with:
       php_min: "7.4"
       requires: "meta-box"
+  phpunit:
+    uses: wpmetabox/meta-box/.github/workflows/phpunit.yml@master
+    secrets: inherit

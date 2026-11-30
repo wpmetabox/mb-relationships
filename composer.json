@@ -26,8 +26,21 @@
       "role": "Developer"
     }
   ],
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "wp-phpunit/wp-phpunit": "^7.1",
+    "wpmetabox/meta-box": "^5.15",
+    "yoast/phpunit-polyfills": "^4.0"
+  },
   "scripts": {
+  	"test": "phpunit",
   	"phpcs": "phpcs --standard=../meta-box-aio/phpcs.xml",
   	"phpcbf": "phpcbf --standard=../meta-box-aio/phpcs.xml"
+  },
+  "config": {
+    "prepend-autoloader": false,
+    "platform": {
+      "php": "7.4"
+    }
   }
 }

@@ -188,28 +188,18 @@ class MB_Relationships_API {
 	 * @return array
 	 */
 	private static function distribute( &$items, $connected, $property, $id_key, $relationship_key ) {
-		foreach ( $items as &$item ) {
-			$item->$property = self::filter( $connected, $item->$id_key, $relationship_key );
+		$grouped = [];
+		foreach ( $connected as $index => $conn ) {
+			foreach ( [ $relationship_key, 'mbr_from', 'mbr_to' ] as $prop ) {
+				if ( isset( $conn->$prop ) ) {
+					$grouped[ (string) $conn->$prop ][ $index ] = $conn;
+				}
+			}
 		}
-		return $items;
-	}
 
-	/**
-	 * Filter to find the matched items.
-	 * Non-reciprocal relationships: uses constructed key.
-	 * Reciprocal relationships: uses mbr_from and mbr_to keys.
-	 *
-	 * @param array  $items             Connected items.
-	 * @param string $object_id         Connected object ID.
-	 * @param string $relationship_key  Non-reciprocal constructed key.
-	 * @return array
-	 */
-	private static function filter( $items, $object_id, $relationship_key ) {
-		$items = array_filter( $items, function ( $item ) use ( $object_id, $relationship_key ) {
-			return ( isset( $item->$relationship_key ) && $item->$relationship_key == $object_id )
-				|| ( isset( $item->mbr_from ) && $item->mbr_from == $object_id )
-				|| ( isset( $item->mbr_to ) && $item->mbr_to == $object_id );
-		} );
+		foreach ( $items as &$item ) {
+			$item->$property = $grouped[ (string) $item->$id_key ] ?? [];
+		}
 		return $items;
 	}
 }

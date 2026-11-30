@@ -137,6 +137,7 @@ class MBR_Relationship {
 				'%d',
 			]
 		);
+		wp_cache_set_last_changed( 'mb_relationships' );
 		do_action( 'mb_relationships_add', $from, $to, $this->id, $order_from, $order_to, $result );
 		return $result;
 	}
@@ -161,6 +162,7 @@ class MBR_Relationship {
 				'type' => $this->id,
 			]
 		);
+		wp_cache_set_last_changed( 'mb_relationships' );
 		do_action( 'mb_relationships_delete', $from, $to, $this->id, $result );
 		return $result;
 	}

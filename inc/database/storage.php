@@ -26,6 +26,19 @@ class MBR_Storage {
 	 * @return mixed Single metadata value, or array of values.
 	 */
 	public function get( $object_id, $meta_key, $args = false ) {
+		$object_id = (int) $object_id;
+		$cache_key = "$object_id:$meta_key:" . wp_cache_get_last_changed( 'mb_relationships' );
+		$cached    = wp_cache_get( $cache_key, 'mb_relationships' );
+		if ( false !== $cached ) {
+			return $cached;
+		}
+
+		$result = $this->query( $object_id, $meta_key );
+		wp_cache_set( $cache_key, $result, 'mb_relationships' );
+		return $result;
+	}
+
+	private function query( $object_id, $meta_key ) {
 		global $wpdb;
 
 		$type         = $this->get_type( $meta_key );
@@ -141,6 +154,7 @@ class MBR_Storage {
 				"order_$target" => $order,
 			], [ '%d', '%d', '%s', '%d', '%d' ] );
 		}
+		wp_cache_set_last_changed( 'mb_relationships' );
 		return true;
 	}
 
@@ -181,6 +195,7 @@ class MBR_Storage {
 				'type'  => $type,
 			] );
 		}
+		wp_cache_set_last_changed( 'mb_relationships' );
 		return true;
 	}
 

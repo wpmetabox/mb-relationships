@@ -1,6 +1,6 @@
 <?php
 class MBR_Loader {
-	private const DB_VERSION = 2;
+	private const DB_VERSION = 3;
 
 	public function activate(): void {
 		$this->create_table();

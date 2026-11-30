@@ -146,5 +146,6 @@ class MBR_Storage_Handler {
 		} else {
 			$wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->mb_relationships WHERE `type`=%s AND (`from`=%d OR `to`=%d)", $type, $object_id, $object_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
+		wp_cache_set_last_changed( 'mb_relationships' );
 	}
 }

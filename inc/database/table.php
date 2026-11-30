@@ -42,7 +42,9 @@ class MBR_Table {
 				PRIMARY KEY  (`ID`),
 				KEY `from` (`from`),
 				KEY `to` (`to`),
-				KEY `type` (`type`)
+				KEY `type` (`type`),
+				KEY `type_from` (`type`, `from`, `order_from`),
+				KEY `type_to` (`type`, `to`, `order_to`)
 			) $charset_collate;
 		";
 		dbDelta( $sql );
