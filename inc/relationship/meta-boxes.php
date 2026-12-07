@@ -128,7 +128,7 @@ class MBR_Meta_Boxes {
 		}
 
 		if ( 'post' === ( $field['type'] ?? '' ) ) {
-			$field['query_args']['post_status'] = 'any';
+			$field['query_args']['post_status'] = $field['query_args']['post_status'] ?? 'any';
 		}
 
 		if ( ! empty( $this->{$source}['has_one_relationship'] ) ) {
