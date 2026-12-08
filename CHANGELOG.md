@@ -1,3 +1,8 @@
+### 1.14.1 - 2026-12-08
+
+- Fix the relationship field ignoring `post_status` in `query_args`
+- Improve performance: cache relationship queries and add database indexes for faster lookups
+
 ### 1.14.0 - 2026-10-07
 
 - Add support for custom table models (`object_type => model`)

@@ -4,7 +4,7 @@ Donate link: https://metabox.io/pricing/
 Tags: relationships, connections, posts to posts
 Requires at least: 6.7
 Tested up to: 7.1
-Stable tag: 1.14.0
+Stable tag: 1.14.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -104,6 +104,11 @@ Install **MB Relationships** extension
 3. Database structure
 
 == Changelog ==
+
+= 1.14.1 - 2026-12-08 =
+
+- Fix the relationship field ignoring `post_status` in `query_args`
+- Improve performance: cache relationship queries and add database indexes for faster lookups
 
 = 1.14.0 - 2026-10-07 =
 

@@ -1,13 +1,15 @@
 <?php
 /**
- * Plugin Name: MB Relationships
- * Plugin URI:  https://metabox.io/plugins/mb-relationships/
- * Description: Create many-to-many relationships between posts, users, terms, etc.
- * Version:     1.14.0
- * Author:      MetaBox.io
- * Author URI:  https://metabox.io
- * License:     GPL2+
- * Text Domain: mb-relationships
+ * Plugin Name:       MB Relationships
+ * Plugin URI:        https://metabox.io/plugins/mb-relationships/
+ * Description:       Create many-to-many relationships between posts, users, terms, etc.
+ * Version:           1.14.1
+ * Requires at least: 6.7
+ * Requires PHP:      7.4
+ * Author:            MetaBox.io
+ * Author URI:        https://metabox.io
+ * License:           GPL2+
+ * Text Domain:       mb-relationships
  *
  * Copyright (C) 2010-2025 Tran Ngoc Tuan Anh. All rights reserved.
  *
