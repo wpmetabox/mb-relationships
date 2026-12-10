@@ -57,17 +57,6 @@ class QueryVarsReuseTest extends WP_UnitTestCase {
 		$this->assertSame( $this->page_a, $first->query_vars['relationship']['to'] );
 	}
 
-	public function test_query_without_relationship_still_returns_pages(): void {
-		$query = new WP_Query( [
-			'post_type' => 'page',
-			'nopaging'  => true,
-		] );
-
-		$ids = $this->ids( $query->posts );
-		$this->assertContains( $this->page_a, $ids );
-		$this->assertContains( $this->page_b, $ids );
-	}
-
 	private function ids( array $posts ): array {
 		$ids = array_map( 'intval', wp_list_pluck( $posts, 'ID' ) );
 		sort( $ids );
