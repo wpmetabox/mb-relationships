@@ -1,3 +1,7 @@
+### Unreleased
+
+- Fix relationship queries returning no posts when `WP_Query` reuses another query's `query_vars`
+
 ### 1.14.1 - 2026-12-08
 
 - Fix the relationship field ignoring `post_status` in `query_args`
