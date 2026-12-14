@@ -13,3 +13,5 @@ jobs:
   phpunit:
     uses: wpmetabox/meta-box/.github/workflows/phpunit.yml@master
     secrets: inherit
+  e2e:
+    uses: wpmetabox/meta-box/.github/workflows/e2e.yml@master
